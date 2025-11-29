@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\FrotaApp.Application.Shared\FrotaApp.Application.Shared.csproj" />
+    <ProjectReference Include="..\..\FrotaApp.Domain\FrotaApp.Domain.csproj" />
+    <ProjectReference Include="..\FrotaApp.Application.Output\FrotaApp.Application.Output.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>    
+  </PropertyGroup>
+
+</Project>
