@@ -1,7 +1,6 @@
 ﻿using FrotaApp.Domain.Entities;
 using FrotaApp.Domain.Specs.Interfaces;
 using FrotaApp.Domain.Specs.VehicleRulesApplications;
-using FrotaApp.Domain.Specs.VehicleRulesValidations;
 
 namespace FrotaApp.Domain.Specs.VehicleBusiness;
 /// <summary>

@@ -33,7 +33,18 @@ namespace FrotaApp.Application.Input.Receivers
             );
 
             // ✅ OPÇÃO 1: ValidateAndApplyRules já valida E aplica regras
-            if (!vehicle.ValidateAndApplyRules()) 
+            //if (!vehicle.ValidateAndApplyRules()) 
+            //{
+            //    _logger.LogWarning("Validação falhou: {Errors}", vehicle.Notifications);
+            //    return ApiResponse<VehicleDTO>.Error(
+            //        "Falha ao inserir veículo. Verifique os campos.",
+            //        vehicle.Notifications
+            //    );
+            //}
+
+
+            // ✅ OPÇÃO 2: IsValid 
+            if (!vehicle.IsValid())
             {
                 _logger.LogWarning("Validação falhou: {Errors}", vehicle.Notifications);
                 return ApiResponse<VehicleDTO>.Error(
@@ -41,16 +52,12 @@ namespace FrotaApp.Application.Input.Receivers
                     vehicle.Notifications
                 );
             }
-            // ✅ OPÇÃO 2: IsValid + ApplyBusinessRules (alternativa)
-            // if (!vehicle.IsValid())  Apenas valida, não modifica
-            // {
-            //     return Error(...);
-            // }
-            // try {
-            // vehicle.ApplyBusinessRules();
+
 
             try
             {
+                // ✅ OPÇÃO 2: ApplyBusinessRules 
+                vehicle.ApplyBusinessRules();
                 vehicle.Id = _repository.InsertVehicle(vehicle);
 
 

@@ -1,6 +1,5 @@
 ﻿using FrotaApp.Domain.Enums;
 using FrotaApp.Domain.Notifications;
-using FrotaApp.Domain.Specs;
 using FrotaApp.Domain.Specs.VehicleBusiness;
 using FrotaApp.Domain.Validations;
 

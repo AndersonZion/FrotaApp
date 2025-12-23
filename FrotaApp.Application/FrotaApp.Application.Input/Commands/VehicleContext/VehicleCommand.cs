@@ -4,7 +4,7 @@ using FrotaApp.Domain.Enums;
 
 namespace FrotaApp.Application.Input.Commands.VehicleContext
 {
-    public class VehicleCommand : ICommand
+    public sealed record VehicleCommand : ICommand
     {
         public string Name { get; set; }
         public string Color { get; set; }
