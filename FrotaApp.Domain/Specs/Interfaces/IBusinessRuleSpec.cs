@@ -1,6 +1,4 @@
-﻿using FrotaApp.Domain.Entities;
-
-namespace FrotaApp.Domain.Specs.Interfaces
+﻿namespace FrotaApp.Domain.Specs.Interfaces
 {
     /// <summary>
     /// Interface ESPECIALIZADA para specs que APLICAM regras (modificam estado)
@@ -14,6 +12,8 @@ namespace FrotaApp.Domain.Specs.Interfaces
         void ApplyRule(T candidate);
     }
 
+   
+
     /// <summary>
     /// Implementação base para facilitar criação de novas business rule specs
     /// </summary>
@@ -23,4 +23,3 @@ namespace FrotaApp.Domain.Specs.Interfaces
         public abstract void ApplyRule(T candidate);
     }
 }
-

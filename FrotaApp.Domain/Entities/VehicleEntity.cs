@@ -1,13 +1,13 @@
 ﻿using FrotaApp.Domain.Enums;
 using FrotaApp.Domain.Notifications;
-using FrotaApp.Domain.Specs.VehicleBusiness;
 using FrotaApp.Domain.Validations;
 
 namespace FrotaApp.Domain.Entities
 {
     /// <summary>
     /// ENTIDADE PRINCIPAL - Vehicle
-    /// Coordena validações e aplicação de regras de negócio
+    /// Foco em: Estado + Validações BÁSICAS
+    /// Removida orquestração complexa
     /// </summary>
     public class VehicleEntity : NotifiableEntity
     {
@@ -16,7 +16,7 @@ namespace FrotaApp.Domain.Entities
 
         // Construtor principal
         public VehicleEntity(
-            string name, string color, int modelYear, int categoryId, decimal price, 
+            string name, string color, int modelYear, int categoryId, decimal price,
             EVehicleType type, decimal mileage = 0)
         {
             Name = name;
@@ -29,7 +29,7 @@ namespace FrotaApp.Domain.Entities
         }
 
         public VehicleEntity(
-            int id, string name, string color, int modelYear, int categoryId, decimal price, 
+            int id, string name, string color, int modelYear, int categoryId, decimal price,
             EVehicleType type, decimal mileage = 0)
         {
             Id = id;
@@ -52,13 +52,24 @@ namespace FrotaApp.Domain.Entities
         public decimal Mileage { get; private set; }
         #endregion
 
-        #region Métodos de Modificação de Estado
+        #region Métodos de Modificação de Estado (SIMPLES)
         /// <summary>
-        /// Aplica ajuste de preço (método interno para as specs)
+        /// Ajusta preço por porcentagem (método interno para specs)
         /// </summary>
-        public void ApplyPriceAdjustment(decimal percentage)
+        internal void AdjustPriceByPercentage(decimal percentage)
         {
-            Price += (Price * percentage);
+            if (percentage == 0) return;
+
+            var adjustment = Price * percentage;
+            Price += adjustment;
+        }
+
+        /// <summary>
+        /// Aplica ajuste absoluto (método interno para specs)
+        /// </summary>
+        internal void ApplyPriceAdjustment(decimal amount)
+        {
+            Price += amount;
         }
 
         /// <summary>
@@ -68,56 +79,44 @@ namespace FrotaApp.Domain.Entities
         {
             Price = newPrice;
         }
+
+        /// <summary>
+        /// Atualiza a quilometragem
+        /// </summary>
+        public void UpdateMileage(decimal newMileage)
+        {
+            Mileage = newMileage;
+        }
         #endregion
 
-        #region Validações e Orquestração
+        #region Validações BÁSICAS (apenas dados obrigatórios/formatos)
         /// <summary>
-        /// VALIDAÇÃO COMPLETA do veículo
-        /// 1. Validações básicas (dados obrigatórios, formatos)
-        /// 2. Specs de negócio (regras complexas)
+        /// VALIDAÇÃO BÁSICA do veículo (dados obrigatórios e formatos)
+        /// NÃO inclui regras de negócio complexas
         /// </summary>
-        public override bool IsValid()
+        public bool ValidateBasicData()
         {
             ClearNotifications();
 
-            // 1. Validações básicas (dados obrigatórios)
-            var basicValidation = new VehicleValidations(this).ValidateAll().IsValid();
-            if (!basicValidation)
-                return false;
+            var validator = new VehicleValidations(this);
+            validator.ValidateAll();  // Já adiciona as notificações
 
-            // 2. Specs de negócio (regras complexas) - ADICIONA NOTIFICAÇÕES
-            VehicleBusinessSpecs.CreateDefault().Validate(this);
-
-            // Considera válido se não há notificações
+            // Retorna true se não houver notificações
             return !HasNotifications;
         }
 
         /// <summary>
-        /// APLICA regras de negócio que MODIFICAM estado
-        /// Deve ser chamado APÓS a validação
+        /// Método para compatibilidade (mantém interface antiga)
         /// </summary>
-        public void ApplyBusinessRules()
-        {
-            var rulesApplier = new VehicleBusinessRulesApplier();
-            rulesApplier.ApplyBusinessRules(this);
-        }
+        public override bool IsValid() => ValidateBasicData();
 
-        /// <summary>
-        /// Fluxo completo: Valida + Aplica Regras se válido
-        /// </summary>
-        public bool ValidateAndApplyRules()
-        {
-            if (IsValid())
-            {
-                ApplyBusinessRules();
-                return true;
-            }
-            return false;
-        }
+        // ⚠️ REMOVIDOS: 
+        // - ApplyBusinessRules()
+        // - ValidateAndApplyRules()
+        // - Qualquer referência a specs de negócio
         #endregion
 
-        public bool Validate() => IsValid();
-
-        public override string ToString() => $"{Name} ({Color}) - {ModelYear} - {Price:C}";
+        public override string ToString()
+            => $"{Name} ({Color}) - {ModelYear} - {Price:C} - {Type}";
     }
 }
