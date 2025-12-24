@@ -6,6 +6,7 @@ using FrotaApp.Application.Output.Mappers;
 using FrotaApp.Application.Shared.Exceptions;
 using FrotaApp.Application.Shared.Response;
 using FrotaApp.Domain.Entities;
+using FrotaApp.Domain.Enums;
 using FrotaApp.Domain.Specs.VehicleBusiness;
 using Microsoft.Extensions.Logging;
 
@@ -36,7 +37,7 @@ public class InsertVehicleReceiver : IReceiver<VehicleCommand, ApiResponse<Vehic
             command.Name,
             command.Color,
             command.ModelYear,
-            command.CategoryId,
+            (EVehicleCategory) command.CategoryId,
             command.Price,
             command.Type
         );

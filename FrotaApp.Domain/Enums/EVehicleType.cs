@@ -7,6 +7,5 @@ namespace FrotaApp.Domain.Enums
         Truck = 3,
         Bus = 4,
         Electric = 5
-
     }
 }

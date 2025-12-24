@@ -7,6 +7,7 @@ using FrotaApp.Application.Output.Mappers;
 using FrotaApp.Application.Shared.Exceptions;
 using FrotaApp.Application.Shared.Response;
 using FrotaApp.Domain.Entities;
+using FrotaApp.Domain.Enums;
 using FrotaApp.Domain.Notifications;
 using FrotaApp.Domain.Specs.VehicleBusiness;
 using Microsoft.Extensions.Logging;
@@ -58,7 +59,7 @@ namespace FrotaApp.Application.Input.Receivers
                     name: command.Name,
                     color: command.Color,
                     modelYear: command.ModelYear,
-                    categoryId: command.CategoryId,
+                     (EVehicleCategory)command.CategoryId,
                     price: command.Price,
                     type: command.Type,
                     mileage: existingVehicle.Mileage // Mantém a mileage existente

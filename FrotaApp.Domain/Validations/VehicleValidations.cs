@@ -19,6 +19,7 @@ namespace FrotaApp.Domain.Validations;
 
         public VehicleValidations ValidateAll()
         {
+            ValidateCategory();
             ValidateName();
             ValidateColor();
      //       ValidateModelYear();
@@ -68,6 +69,12 @@ namespace FrotaApp.Domain.Validations;
             if (_vehicle.Mileage > 1000000) // 1 milhão de km
                 _vehicle.AddNotification("Mileage", "Quilometragem muito alta");
         }
+
+    private void ValidateCategory()
+    {
+        if (!Enum.IsDefined(typeof(EVehicleCategory), _vehicle.Category))
+            _vehicle.AddNotification("Category", "Categoria do veículo inválida");
+    }
 
     public bool IsValid() => !_vehicle.HasNotifications;
     }

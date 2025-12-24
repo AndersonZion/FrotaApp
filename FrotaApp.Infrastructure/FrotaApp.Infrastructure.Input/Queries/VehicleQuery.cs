@@ -28,7 +28,7 @@ namespace FrotaApp.Infrastructure.Input.Queries
                 Name = vehicle.Name,
                 Color = vehicle.Color,
                 ModelYear = vehicle.ModelYear,
-                CategoryId = vehicle.CategoryId,
+                CategoryId =  vehicle.Category,
                 Price = vehicle.Price,
                 Type = (int)vehicle.Type,
                 CreatedOn = vehicle.CreatedOn
@@ -81,7 +81,7 @@ namespace FrotaApp.Infrastructure.Input.Queries
                 Name = vehicle.Name,
                 Color = vehicle.Color,
                 ModelYear = vehicle.ModelYear,
-                CategoryId = vehicle.CategoryId,
+                CategoryId = vehicle.Category,
                 Price = vehicle.Price,
                 Type = (int)vehicle.Type,
             };

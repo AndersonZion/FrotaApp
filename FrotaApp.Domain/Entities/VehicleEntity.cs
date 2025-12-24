@@ -16,27 +16,27 @@ namespace FrotaApp.Domain.Entities
 
         // Construtor principal
         public VehicleEntity(
-            string name, string color, int modelYear, int categoryId, decimal price,
+            string name, string color, int modelYear, EVehicleCategory category, decimal price,
             EVehicleType type, decimal mileage = 0)
         {
             Name = name;
             Color = color;
             ModelYear = modelYear;
-            CategoryId = categoryId;
+            Category = category;
             Price = price;
             Type = type;
             Mileage = mileage;
         }
 
         public VehicleEntity(
-            int id, string name, string color, int modelYear, int categoryId, decimal price,
+            int id, string name, string color, int modelYear, EVehicleCategory category, decimal price,
             EVehicleType type, decimal mileage = 0)
         {
             Id = id;
             Name = name;
             Color = color;
             ModelYear = modelYear;
-            CategoryId = categoryId;
+            Category = category;
             Price = price;
             Type = type;
             Mileage = mileage;
@@ -46,7 +46,7 @@ namespace FrotaApp.Domain.Entities
         public string Name { get; private set; } = string.Empty;
         public string Color { get; private set; } = string.Empty;
         public int ModelYear { get; private set; }
-        public int CategoryId { get; private set; }
+        public EVehicleCategory Category { get; private set; }
         public decimal Price { get; private set; }
         public EVehicleType Type { get; private set; }
         public decimal Mileage { get; private set; }

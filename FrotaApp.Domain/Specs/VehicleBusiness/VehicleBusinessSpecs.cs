@@ -33,6 +33,8 @@ namespace FrotaApp.Domain.Specs.VehicleBusiness
         /// </summary>
         public static VehicleBusinessSpecs CreateDefault(ILogger<VehicleBusinessSpecs> logger = null)
         {
+           
+
             return new VehicleSpecsBuilder(logger)
                 .AddSpec<MinimumPriceForUtilitySpec>("Price",
                     "Ônibus e caminhões devem ter preço mínimo de 50.000")

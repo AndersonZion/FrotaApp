@@ -20,7 +20,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Application
         {
             // Arrange
             var spec = new PriceAdjustmentSpec();
-            var vehicle = new VehicleEntity("Teste", "Preto", modelYear, 1, price, EVehicleType.Car);
+            var vehicle = new VehicleEntity("Teste", "Preto", modelYear, (EVehicleCategory)1, price, EVehicleType.Car);
 
             // Act
             var shouldApplyTax = spec.IsSatisfiedBy(vehicle);
@@ -41,7 +41,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Application
         {
             // Arrange
             var spec = new SpecialDiscountSpec();
-            var vehicle = new VehicleEntity("Teste", "Preto", 2023, 1, 50000, type);
+            var vehicle = new VehicleEntity("Teste", "Preto", 2023, (EVehicleCategory)1, 50000, type);
 
             // Act
             var shouldApplyDiscount = spec.IsSatisfiedBy(vehicle);
@@ -56,7 +56,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Application
         {
             // Arrange
             var spec = new PriceAdjustmentSpec();
-            var vehicle = new VehicleEntity("Teste", "Preto", 2023, 1, 100000m, EVehicleType.Car);
+            var vehicle = new VehicleEntity("Teste", "Preto", 2023, (EVehicleCategory)1, 100000m, EVehicleType.Car);
 
             // Act
             spec.ApplyRule(vehicle);
@@ -71,7 +71,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Application
         {
             // Arrange
             var spec = new SpecialDiscountSpec();
-            var vehicle = new VehicleEntity("Tesla", "Branco", 2023, 1, 100000m, EVehicleType.Electric);
+            var vehicle = new VehicleEntity("Tesla", "Branco", 2023, (EVehicleCategory)1, 100000m, EVehicleType.Electric);
 
             // Act
             spec.ApplyRule(vehicle);

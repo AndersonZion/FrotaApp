@@ -27,7 +27,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Application
         public void ShouldApply_OnlyForHighMileageVehicles(decimal mileage, bool shouldApply)
         {
             // Arrange
-            var vehicle = new VehicleEntity("Teste", "Preto", 2020, 1, 50000, EVehicleType.Car, mileage);
+            var vehicle = new VehicleEntity("Teste", "Preto", 2020, (EVehicleCategory)1, 50000, EVehicleType.Car, mileage);
 
             // Act
             var result = _spec.IsSatisfiedBy(vehicle);
@@ -53,7 +53,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Application
         public void ShouldCalculate_ProgressiveDepreciationByMileageRange(decimal mileage, decimal expectedPrice)
         {
             // Arrange
-            var vehicle = new VehicleEntity("Teste", "Preto", 2020, 1, 50000, EVehicleType.Car, mileage);
+            var vehicle = new VehicleEntity("Teste", "Preto", 2020, (EVehicleCategory)1, 50000, EVehicleType.Car, mileage);
             var originalPrice = vehicle.Price;
 
             // Act
@@ -69,7 +69,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Application
         public void ShouldNotApply_ForLowMileageVehicle()
         {
             // Arrange
-            var vehicle = new VehicleEntity("Carro Novo", "Azul", 2023, 1, 50000, EVehicleType.Car, 30000);
+            var vehicle = new VehicleEntity("Carro Novo", "Azul", 2023, (EVehicleCategory)1, 50000, EVehicleType.Car, 30000);
             var originalPrice = vehicle.Price;
 
             // Act
@@ -89,7 +89,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Application
         public void ShouldApply_ForAllVehicleTypesWithHighMileage(EVehicleType type)
         {
             // Arrange
-            var vehicle = new VehicleEntity("Teste", "Preto", 2020, 1, 50000, type, 80000);
+            var vehicle = new VehicleEntity("Teste", "Preto", 2020, (EVehicleCategory)1, 50000, type, 80000);
             var originalPrice = vehicle.Price;
 
             // Act
@@ -105,7 +105,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Application
         public void ShouldCalculate_ForDifferentBasePrice()
         {
             // Arrange
-            var vehicle = new VehicleEntity("Carro Caro", "Prata", 2021, 1, 150000, EVehicleType.Car, 120000);
+            var vehicle = new VehicleEntity("Carro Caro", "Prata", 2021, (EVehicleCategory)1, 150000, EVehicleType.Car, 120000);
 
             // Act
             _spec.ApplyRule(vehicle);

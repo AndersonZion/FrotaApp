@@ -23,7 +23,7 @@ namespace FrotaApp.Application.Output.Mappers
                 Name = entity.Name,
                 Color = entity.Color,
                 ModelYear = entity.ModelYear,
-                CategoryId = entity.CategoryId,
+                CategoryId = (int)entity.Category,
                 Price = entity.Price,
                 Type = (int)entity.Type,
                 CategoryName = entity.Type.ToString(),
@@ -58,7 +58,7 @@ namespace FrotaApp.Application.Output.Mappers
                dto.Name ?? string.Empty,
                 dto.Color ?? string.Empty,
                 dto.ModelYear,
-                dto.CategoryId,
+               (EVehicleCategory)dto.CategoryId,
                 dto.Price,
                 (EVehicleType)dto.Type,
                  dto.Mileage

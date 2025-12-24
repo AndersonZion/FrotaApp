@@ -25,7 +25,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Validation
         public void ShouldValidate_LowMileageOrNewVehicle(decimal mileage, int modelYear, bool expectedResult)
         {
             // Arrange
-            var vehicle = new VehicleEntity("Teste", "Preto", modelYear, 1, 50000, EVehicleType.Car, mileage);
+            var vehicle = new VehicleEntity("Teste", "Preto", modelYear, (EVehicleCategory)1, 50000, EVehicleType.Car, mileage);
 
             // Act
             var result = _spec.IsSatisfiedBy(vehicle);
@@ -42,7 +42,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Validation
         public void ShouldInvalidate_HighMileageVehicle(decimal mileage, int modelYear, bool expectedResult)
         {
             // Arrange
-            var vehicle = new VehicleEntity("Teste", "Preto", modelYear, 1, 50000, EVehicleType.Car, mileage);
+            var vehicle = new VehicleEntity("Teste", "Preto", modelYear, (EVehicleCategory)1, 50000, EVehicleType.Car, mileage);
 
             // Act
             var result = _spec.IsSatisfiedBy(vehicle);
@@ -59,7 +59,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Validation
         public void ShouldInvalidate_OldVehicle(decimal mileage, int modelYear, bool expectedResult)
         {
             // Arrange
-            var vehicle = new VehicleEntity("Teste", "Preto", modelYear, 1, 50000, EVehicleType.Car, mileage);
+            var vehicle = new VehicleEntity("Teste", "Preto", modelYear, (EVehicleCategory)1, 50000, EVehicleType.Car, mileage);
 
             // Act
             var result = _spec.IsSatisfiedBy(vehicle);
@@ -75,7 +75,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Validation
         public void ShouldInvalidate_HighMileageAndOldVehicle(decimal mileage, int modelYear, bool expectedResult)
         {
             // Arrange
-            var vehicle = new VehicleEntity("Teste", "Preto", modelYear, 1, 50000, EVehicleType.Car, mileage);
+            var vehicle = new VehicleEntity("Teste", "Preto", modelYear, (EVehicleCategory)1, 50000, EVehicleType.Car, mileage);
 
             // Act
             var result = _spec.IsSatisfiedBy(vehicle);
@@ -89,7 +89,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Validation
         public void ShouldValidate_NewMotorcycleWithLowMileage()
         {
             // Arrange
-            var vehicle = new VehicleEntity("Moto Nova", "Vermelha", 2023, 1, 25000, EVehicleType.Motorcycle, 15000);
+            var vehicle = new VehicleEntity("Moto Nova", "Vermelha", 2023, (EVehicleCategory)1, 25000, EVehicleType.Motorcycle, 15000);
 
             // Act
             var result = _spec.IsSatisfiedBy(vehicle);
@@ -103,7 +103,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Validation
         public void ShouldInvalidate_BusWithHighMileage()
         {
             // Arrange
-            var vehicle = new VehicleEntity("Ônibus", "Branco", 2020, 1, 80000, EVehicleType.Bus, 120000);
+            var vehicle = new VehicleEntity("Ônibus", "Branco", 2020, (EVehicleCategory)1, 80000, EVehicleType.Bus, 120000);
 
             // Act
             var result = _spec.IsSatisfiedBy(vehicle);
@@ -119,7 +119,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Validation
             // Arrange
             var spec = new HighMileageVehicleSpec(); // Sem ano - usa DateTime.Now.Year
             var currentYear = DateTime.Now.Year;
-            var vehicle = new VehicleEntity("Teste", "Preto", currentYear - 11, 1, 50000, EVehicleType.Car, 50000);
+            var vehicle = new VehicleEntity("Teste", "Preto", currentYear - 11, (EVehicleCategory)1, 50000, EVehicleType.Car, 50000);
 
             // Act
             var result = spec.IsSatisfiedBy(vehicle);

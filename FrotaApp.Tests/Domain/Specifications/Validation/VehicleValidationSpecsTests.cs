@@ -24,7 +24,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Validation
         {
             // Arrange
             var spec = new MinimumPriceForUtilitySpec();
-            var vehicle = new VehicleEntity("Teste", "Preto", 2020, 1, price, type);
+            var vehicle = new VehicleEntity("Teste", "Preto", 2020, (EVehicleCategory)1, price, type);
 
             // Act
             var result = spec.IsSatisfiedBy(vehicle);
@@ -46,7 +46,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Validation
         {
             // Arrange
             var spec = new OldMotorcyclesNotAllowedSpec();
-            var vehicle = new VehicleEntity("Teste", "Preto", modelYear, 1, 50000, type);
+            var vehicle = new VehicleEntity("Teste", "Preto", modelYear, (EVehicleCategory)1, 50000, type);
 
             // Act
             var result = spec.IsSatisfiedBy(vehicle);
@@ -68,7 +68,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Validation
         {
             // Arrange
             var spec = new SpecialVehiclesNeedEvaluationSpec();
-            var vehicle = new VehicleEntity("Veículo Especial", "Preto", modelYear, 1, price, EVehicleType.Car);
+            var vehicle = new VehicleEntity("Veículo Especial", "Preto", modelYear, (EVehicleCategory)1, price, EVehicleType.Car);
 
             // Act
             var result = spec.IsSatisfiedBy(vehicle);
@@ -88,7 +88,7 @@ namespace FrotaApp.Tests.Domain.Specifications.Validation
         {
             // Arrange
             var spec = new OldVehiclesTaxExemptionSpec();
-            var vehicle = new VehicleEntity("Teste", "Preto", modelYear, 1, 50000, EVehicleType.Car);
+            var vehicle = new VehicleEntity("Teste", "Preto", modelYear, (EVehicleCategory)1, 50000, EVehicleType.Car);
 
             // Act
             var result = spec.IsSatisfiedBy(vehicle);
